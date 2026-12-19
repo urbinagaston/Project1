@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: webpage-server
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.15
+      ports:
+        - containerPort: 80
+          protocol: TCP
+      volumeMounts:
+        - name: webpage-vol
+          mountPath: /var/www/html
+          readOnly: true
+  volumes:
+    - name: webpage-vol
+      persistentVolumeClaim:
+        claimName: webpage
